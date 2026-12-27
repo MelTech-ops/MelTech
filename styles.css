@@ -194,8 +194,10 @@ h1 em,h2 em{font-style:normal;color:var(--pink);text-shadow:0 0 26px rgba(214,14
 .gallery.two .shot{aspect-ratio:4/3}
 .gallery.two .art{background:radial-gradient(circle at 50% 45%,rgba(167,123,255,.22),transparent 60%),linear-gradient(160deg,#0c2460,#030a1f)}
 .gallery.two .art img{inset:32%;width:36%;height:36%;object-fit:contain}
-.gallery.picks{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.gallery.picks{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+.gallery.picks{grid-template-columns:repeat(4,1fr);gap:40px 22px}
+.picks .btn{padding-inline:18px;white-space:nowrap}
+@media(max-width:1180px){.gallery.picks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.gallery.picks{grid-template-columns:1fr}}
 @media(max-width:520px){.gallery.two{grid-template-columns:1fr}.item{width:260px;height:260px}}
 @media(prefers-reduced-motion:reduce){.roll{overflow-x:auto}}
 
