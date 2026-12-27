@@ -158,5 +158,5 @@ if (roll) {
   const watch = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => {
     if (isIntersecting && !calm) { target.muted = true; target.play().catch(() => {}); } else target.pause();
   }));
-  roll.querySelectorAll('video').forEach((v) => watch.observe(v));
+  document.querySelectorAll('#p-brands video').forEach((v) => watch.observe(v));
 }
