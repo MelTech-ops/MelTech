@@ -36,6 +36,11 @@ document.addEventListener('click', (e) => {
   showTab(t.dataset.tab);
   if (t.dataset.svc) showSvc(t.dataset.svc);
 });
+// Links to a spot inside a tab (like #brands-home) scroll there instead of switching tabs
+document.querySelectorAll('.jump a').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href')).scrollIntoView();
+}));
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1), false));
 window.addEventListener('resize', () => moveGlow(tabBtns.find((b) => b.getAttribute('aria-selected') === 'true')));
 
@@ -137,3 +142,21 @@ if (form) {
 
 showTab(location.hash.slice(1) || 'home', false);
 addEventListener('load', () => window.scrollTo(0, 0));
+if (document.fonts) document.fonts.ready.then(() => moveGlow(tabBtns.find((b) => b.getAttribute('aria-selected') === 'true')));
+
+// ---------- Brands We Like: rolling strip ----------
+// The items are written once in index.html and copied here so the strip can loop without a gap.
+const roll = document.getElementById('rollTrack');
+if (roll) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) [...roll.children].forEach((el) => {
+    const copy = el.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    roll.append(copy);
+  });
+  // Clips are silent and only play while they are on screen
+  const watch = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !calm) { target.muted = true; target.play().catch(() => {}); } else target.pause();
+  }));
+  roll.querySelectorAll('video').forEach((v) => watch.observe(v));
+}

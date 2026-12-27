@@ -1,1 +1,5 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [{ "source": "/brands", "destination": "/#brands", "permanent": false }]
+}
